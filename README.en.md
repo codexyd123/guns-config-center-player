@@ -6,6 +6,10 @@ Choose your starting loadout, customize each of the 11 weapons, and take on larg
 
 **[Download v2.2.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.2.0/GunsPlayer-v2.2.0-win-x64.zip)** · [Releases and checksums](https://github.com/codexyd123/guns-config-center-player/releases) · [Bilingual guide](源码/使用说明.txt)
 
+![English Config Center with all 11 weapons in the sidebar, machine gun skin previews, and sliders for damage and fire rate](docs/screenshots/weapons-en.png)
+
+*The MG42 is shown with its default M249 skin. The game folder is an example.*
+
 [Quick start](#quick-start) · [Features and example](#features) · [Backup and restore](#backup-and-compatibility) · [FAQ](#faq) · [Build and test](#build-from-source) · [Feedback and licensing](#feedback-and-licensing)
 
 ## Downloads and requirements
@@ -53,6 +57,8 @@ Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.2.0-win-x64.zip
 2. In **Gameplay → Horde mode**, turn on **Enable hordes**. The default settings triple the enemy count, increase speed to 1.2×, keep health at 1×, and cap active enemies at 40. If the game stutters, lower the enemy count and the cap.
 3. Under **Kill streak rewards**, turn on **Enable kill streaks**. By default, you have 3 seconds to land the next kill. At 5 kills, your fire rate rises to 1.5× until the streak ends. Slow motion triggers every 10 kills, and an explosion goes off around you every 20 kills. Set a threshold to 0 to disable that reward.
 4. Click **Apply settings**, confirm, and start at the warehouse in the first level.
+
+![Gameplay settings with triple the enemies, a cap of 40, and kill streak rewards at 5, 10 and 20 kills](docs/screenshots/gameplay-en.png)
 
 ## Backup and compatibility
 
@@ -122,7 +128,7 @@ $game = 'D:\SteamLibrary\steamapps\common\Guns, Gore and Cannoli 2'
 Please report problems in [Issues](https://github.com/codexyd123/guns-config-center-player/issues) with the tool version, steps to reproduce, and the exact message. Redact local paths and leave out game files, backups, and saves.
 
 - The original code and documentation use the [MIT License](LICENSE.txt).
-- The artwork, icons, skin patches (`looks.bin`), and ammo assets (`bullets.bin`) are for use only with this tool and fall outside the MIT grant.
+- Artwork (including the art shown in screenshots), icons, skin patches (`looks.bin`), and ammo assets (`bullets.bin`) are for use only with this tool and fall outside the MIT grant.
 - Third-party components retain [their own licenses](THIRD-PARTY-NOTICES.txt). The game and its original assets belong to their respective owners.
 
 [简体中文](./README.md) · **English**

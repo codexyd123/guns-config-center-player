@@ -7,6 +7,10 @@
 
 **[下载玩家版 v2.2.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.2.0/GunsPlayer-v2.2.0-win-x64.zip)** · [发行记录与校验文件](https://github.com/codexyd123/guns-config-center-player/releases) · [随包中英文说明](源码/使用说明.txt)
 
+![配置中心中文界面，左侧列出 11 种枪械，右侧可预览机枪皮肤、调整伤害和射速](docs/screenshots/weapons-zh-CN.png)
+
+*图中的 MG42 使用默认的 M249 外观。游戏安装路径为示例。*
+
 [第一次使用](#quick-start) · [功能与示例](#features) · [备份与还原](#backup-and-compatibility) · [常见问题](#faq) · [构建与测试](#build-from-source) · [反馈与许可](#feedback-and-licensing)
 
 ## 下载与运行环境
@@ -58,6 +62,8 @@ Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.2.0-win-x64.zip
 2. 进入 **玩法 → 尸潮模式**，点 **打开尸潮**。默认参数是敌人数量 3 倍、速度 1.2 倍、血量 1 倍，同屏上限 40。画面卡顿时可先降低敌人数量和同屏上限。
 3. 在 **连杀奖励** 下点 **打开连杀**。默认需要在 3 秒内接上下一次击杀。达到 5 连杀后，射速提升至 1.5 倍，直到连杀中断。每 10 杀触发慢动作，每 20 杀触发身边爆炸。将某档门槛设为 0 可关闭该奖励。
 4. 点 **应用配置** 并确认，然后从第一关仓库起点开始。
+
+![玩法设置示例，敌人数量为 3 倍，同屏上限为 40，连杀奖励分别在 5、10 和 20 杀时触发](docs/screenshots/gameplay-zh-CN.png)
 
 <a name="backup-and-compatibility"></a>
 
@@ -135,7 +141,7 @@ $game = 'D:\SteamLibrary\steamapps\common\Guns, Gore and Cannoli 2'
 遇到问题请在 [Issues](https://github.com/codexyd123/guns-config-center-player/issues) 提供工具版本、操作步骤和完整提示文字。请遮住本机路径，无需上传游戏、备份或存档。
 
 - 原创代码和文档采用 [MIT 许可](LICENSE.txt)。
-- 自制美术、图标、皮肤差异数据 `looks.bin` 和弹药资源 `bullets.bin` 仅供本工具使用，不在 MIT 授权范围内。
+- 自制美术（含截图中展示的美术）、图标、皮肤差异数据 `looks.bin` 和弹药资源 `bullets.bin` 仅供本工具使用，不在 MIT 授权范围内。
 - 第三方组件遵循[各自的许可](THIRD-PARTY-NOTICES.txt)。游戏和原版素材归各自权利人所有。
 
 **简体中文** · [English](./README.en.md)

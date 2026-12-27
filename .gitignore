@@ -8,6 +8,10 @@
 !/.gitattributes
 !/README.md
 !/README.en.md
+!/docs/screenshots/weapons-zh-CN.png
+!/docs/screenshots/weapons-en.png
+!/docs/screenshots/gameplay-zh-CN.png
+!/docs/screenshots/gameplay-en.png
 !/LICENSE.txt
 !/THIRD-PARTY-NOTICES.txt
 !/build-player.ps1
