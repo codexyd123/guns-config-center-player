@@ -14,38 +14,19 @@ internal static class Looks
     sealed record Group(string Id,(long offset,int length)[] Spans,int Size,Dictionary<string,Option> Options);
     static readonly Lazy<(Group[] groups,string rest,(long offset,int length,int group,int at)[] map)> data=new(Load);
 
-    static string LocalPack => Path.Combine(AppContext.BaseDirectory,"Skins","looks.bin");
-    public static readonly bool Enabled=LocalResourcesMatch();
-    static bool LocalResourcesMatch()
-    {
-        bool Matches(string path,long size,string digest)
-        {
-            try
-            {
-                var file=new FileInfo(path);
-                if(!file.Exists || file.Length!=size || (file.Attributes&FileAttributes.ReparsePoint)!=0) return false;
-                using var f=file.OpenRead();
-                return Convert.ToHexString(SHA256.HashData(f))==digest;
-            }
-            catch(Exception ex) when(ex is IOException or UnauthorizedAccessException) { return false; }
-        }
-        return Matches(LocalPack,3939391,Pack) &&
-            Matches(Path.Combine(AppContext.BaseDirectory,"Skins","bullets.bin"),184851,Bullets.Pack);
-    }
     static readonly Dictionary<string,string[]> own=new()
     {
         ["pistol"]=["deagle","combat","pitviper","sandviper","g34","copperhead"], ["mauser"]=["tec9"], ["spas"]=["spas12"], ["schmeisser"]=["mp5"], ["tommyGun"]=["vector"],
         ["ak47"]=["m7","akm","ak12g","ak12","hk416"], ["mg42"]=["m249","m134","armor","don","aurora","gold"],
         ["flamethrower"]=["m2"], ["rocketLauncher"]=["rpg7"], ["grenadeLauncher"]=["m32"]
     };
-    public static readonly string[] All=!Enabled?["stock"]:["stock","desert",..own.Values.SelectMany(l=>l)];
+    public static readonly string[] All=["stock","desert",..own.Values.SelectMany(l=>l)];
     public static string Owner(string gun) => gun=="pistols" ? "pistol" : gun;
-    public static bool Has(string gun,string look) => look=="stock" || (Enabled && (look=="desert" || (own.TryGetValue(Owner(gun),out var l) && l.Contains(look))));
+    public static bool Has(string gun,string look) => look is "stock" or "desert" || (own.TryGetValue(Owner(gun),out var l) && l.Contains(look));
 
     static (Group[],string,(long,int,int,int)[]) Load()
     {
-        using var stream=File.OpenRead(LocalPack);
-        if(stream.Length!=3939391) throw new InvalidDataException("本机外观包与此版本不匹配。");
+        using var stream=typeof(Looks).Assembly.GetManifestResourceStream("Data.looks.bin") ?? throw new InvalidDataException("缺少外观数据。");
         var packed=new byte[stream.Length];
         stream.ReadExactly(packed);
         if(Convert.ToHexString(SHA256.HashData(packed))!=Pack) throw new InvalidDataException("外观数据校验失败。");
@@ -84,7 +65,6 @@ internal static class Looks
     // original game, and each region must be a look this program knows.
     public static Dictionary<string,string> Read(string file)
     {
-        if(!Enabled) return Stock();
         var (groups,rest,map)=data.Value;
         using var input=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read,1,FileOptions.SequentialScan);
         if(input.Length!=Length) throw new InvalidDataException("游戏资源文件的长度不对，可能是游戏版本不同。");
@@ -124,7 +104,6 @@ internal static class Looks
     // Only ever called on a private copy.
     public static void Change(string copy,Dictionary<string,string> from,Dictionary<string,string> to)
     {
-        if(!Enabled) throw new InvalidOperationException("未启用外观包。");
         using var file=new FileStream(copy,FileMode.Open,FileAccess.ReadWrite,FileShare.None);
         if(file.Length!=Length) throw new InvalidDataException("游戏资源文件的长度不对。");
         foreach(var group in data.Value.groups)
@@ -145,6 +124,6 @@ internal static class Looks
         }
         file.Flush(true);
     }
-    public static Dictionary<string,string> Stock() => Config.Ids.Select(Owner).Distinct().ToDictionary(id=>id,_=>"stock");
-    public static Dictionary<string,string> Of(Config c) => Config.Ids.Select(Owner).Distinct().ToDictionary(id=>id,id=>c.Guns[id].Look);
+    public static Dictionary<string,string> Stock() => data.Value.groups.ToDictionary(g=>g.Id,_=>"stock");
+    public static Dictionary<string,string> Of(Config c) => data.Value.groups.ToDictionary(g=>g.Id,g=>c.Guns[g.Id].Look);
 }

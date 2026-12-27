@@ -6,16 +6,14 @@ using System.Text;
 // bullets.bin is made by 外观打包/bullets.py.
 internal static class Bullets
 {
-    internal const string Pack="DCE17765C4F6CC8654E344A1181AE27AAAF7A430BCD2993A91BA188581CBC22B";
+    const string Pack="DCE17765C4F6CC8654E344A1181AE27AAAF7A430BCD2993A91BA188581CBC22B";
     // Pivot: the point of the picture that sits on the bullet's own position. Case is empty for grenades and rockets.
     public sealed record Round(string Id,float PivotX,float PivotY,float Density,byte[] Shot,byte[] Case);
     static readonly Lazy<Dictionary<string,Round>> data=new(Load);
 
     static Dictionary<string,Round> Load()
     {
-        if(!Looks.Enabled) return new();
-        using var stream=File.OpenRead(Path.Combine(AppContext.BaseDirectory,"Skins","bullets.bin"));
-        if(stream.Length!=184851) throw new InvalidDataException("本机弹药包与此版本不匹配。");
+        using var stream=typeof(Bullets).Assembly.GetManifestResourceStream("Data.bullets.bin") ?? throw new InvalidDataException("缺少子弹数据。");
         var packed=new byte[stream.Length];
         stream.ReadExactly(packed);
         if(Convert.ToHexString(SHA256.HashData(packed))!=Pack) throw new InvalidDataException("子弹数据校验失败。");

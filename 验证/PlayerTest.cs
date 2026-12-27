@@ -38,9 +38,8 @@ internal static class PlayerTest
         foreach(var file in new[]{"resources.assets","resources.assets.resS"})
             File.Copy(Path.Combine(source,"ggc2_Data",file),Path.Combine(data,file));
         // The player's real installation may already have the developer edition's skins.
-        if(Looks.Enabled && Hash(art)!=StockArt) Looks.Change(art,Looks.Read(art),Looks.Stock());
-        var startingArt=Hash(art);
-        Check(!Looks.Enabled || startingArt==StockArt,"clean art fixture");
+        if(Hash(art)!=StockArt) Looks.Change(art,Looks.Read(art),Looks.Stock());
+        Check(Hash(art)==StockArt,"clean art fixture");
 
         bool playing=false;
         var panel=new Library(home,null,true,()=>playing);
@@ -94,7 +93,7 @@ internal static class PlayerTest
 
         var fresh=new Library(sandbox,managed,true,()=>false);
         Check(fresh.Apply(new("stock")),"restore from another panel folder");
-        Check(Hash(dll)==GunPatch.OriginalHash && Hash(art)==startingArt && fresh.State().Installed=="stock","byte-exact restore");
+        Check(Hash(dll)==GunPatch.OriginalHash && Hash(art)==StockArt && fresh.State().Installed=="stock","byte-exact restore");
         Check(!fresh.Apply(new("stock")),"idempotent restore");
         Check(!Directory.EnumerateFiles(game,"ggc2-guns-*",SearchOption.AllDirectories).Any(),"no abandoned swaps");
         Console.WriteLine("PASS: local backup, apply, modes, export, refusal on changed inputs and exact restore from a fresh panel");

@@ -35,14 +35,25 @@ const info=id=>data.catalog.find(g=>g.id===id);
 const withLooks=()=>data?.catalog.some(g=>g.looks.length>1);
 const isGun=()=>page!=='common'&&page!=='modes';
 const dirty=()=>!!draft&&!same(draft,data.saved);
+// The bullet and the spent case that come with a look. Fire has neither.
+const missingRounds=new Set();
 function showRound(id){
-  const box=$('round');
+  const box=$('round'),img=box.lastChild;
   box.hidden=page==='flamethrower'||info(page).looks.length<2;
-  box.firstChild.textContent=id?'专属子弹':'原版子弹';
-  box.lastChild.hidden=true
+  if(id&&missingRounds.has(id)){box.firstChild.textContent='专属子弹';img.hidden=true;return}
+  box.firstChild.textContent=id?'子弹':'原版子弹';img.hidden=!id;
+  img.alt=id?lookNames[draft.guns[page].look]+' 的子弹'+(page==='rocketLauncher'||page==='grenadeLauncher'?'':'和弹壳'):'';
+  if(id&&img.getAttribute('src')!=='round-'+id+'.webp')img.src='round-'+id+'.webp'
 }
+// All of them at the same scale.
+$('round').lastChild.onload=e=>{e.target.style.width=e.target.naturalWidth*.29+'px'};
+$('round').lastChild.onerror=e=>{
+  const id=e.target.getAttribute('src').slice(6,-5);
+  missingRounds.add(id);
+  if(info(page)?.rounds[draft.guns[page]?.look]===id)showRound(id)
+};
 function text(tag,content,cl){const t=document.createElement(tag);t.textContent=content;if(cl)t.className=cl;return t}
-// Use model identifiers without bundling artwork.
+// Stock and gold use typographic badges. Never request a missing game thumbnail.
 const model={pistol:'P-01',pistols:'P-02',mauser:'M-03',spas:'SPAS',schmeisser:'MP',tommyGun:'TOM',ak47:'AK-47',mg42:'MG42',flamethrower:'FLM',rocketLauncher:'RPG',grenadeLauncher:'GL'};
 function picture(box,id,look){
   const key=id+'-'+look;
@@ -53,8 +64,8 @@ function picture(box,id,look){
     const mark=text('b',model[id]||id,'insignia');mark.setAttribute('aria-hidden','true');
     box.replaceChildren(mark)
   }
-  return badge();
-
+  if(look==='stock'||(id==='mg42'&&['gold','armor','don','aurora'].includes(look)))return badge();
+  const p=document.createElement('img');p.alt='';p.onerror=badge;p.src=key+'.webp';box.replaceChildren(p)
 }
 
 // card, key, name, min, max, step, unit, tip
@@ -350,7 +361,7 @@ $('guide').onclick=()=>ask('使用说明','知道了',null,[
  '左边选一把枪调参数，或在「玩法」中设置尸潮和连杀。保存只记录配置，退出游戏后点「应用配置」才会写入游戏。',
  '首次应用会在游戏目录备份原版程序。请保留备份。退出游戏后点「原版」即可还原，配置会保留。',
  '「弹夹」决定打完多少发换弹。机枪和喷火器原版不用换弹，关掉「免换弹」就能给它们设弹夹。',
- ...(withLooks()?['本地外观包已启用，外观以型号标记展示。外观会影响所有模式的画面，联机前请先还原。']:[]),
+ ...(withLooks()?['原版和部分机枪外观以型号标记展示。外观会影响所有模式的画面，联机前请先还原。']:[]),
  '开局携带从新游戏或首关仓库起点发放。继续旧存档时，沿用存档里已有的枪。',
  '「导出便携包」会带上当前配置。另一台电脑也需要安装游戏。'
 ]);

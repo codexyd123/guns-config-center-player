@@ -19,3 +19,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Scope
+This license applies to original code and documentation. Artwork, including
+the .webp, .ico and .svg files and the looks.bin and bullets.bin data, is
+excluded from the MIT grant and provided solely for use with GUNS Player.
+Third-party components retain their own licenses (see THIRD-PARTY-NOTICES.txt).
+The game and its original materials belong to their respective owners.
+
+本项目原创代码和文档适用 MIT 许可。自制美术资源（包括 Web 下的图片、图标和
+源码目录中的 looks.bin、bullets.bin）仅供 GUNS 配置中心使用，不在 MIT 授权范围内。
+第三方组件各自适用其原许可。游戏和原版素材的权利归各自所有者。

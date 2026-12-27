@@ -43,7 +43,7 @@ public sealed record Config(int Format, Dictionary<string,GunConfig> Guns, Commo
     }
     // The same effects as the last single-setting version, C001 with skin S07.
     public static Config Default() => new(1,Ids.ToDictionary(id=>id,id=>new GunConfig(true,true,2,id=="mg42"?3:1,
-        List.Single(g=>g.id==id).bullet?3:0,5,50,List.Single(g=>g.id==id).bullet, !Looks.Enabled?"stock":id switch{"ak47"=>"m7","mg42"=>"m249",_=>"desert"},false,StockClip(id))),
+        List.Single(g=>g.id==id).bullet?3:0,5,50,List.Single(g=>g.id==id).bullet,id switch{"ak47"=>"m7","mg42"=>"m249",_=>"desert"},false,StockClip(id))),
         new("mg42",50,.45m,.24m,.9m),new(),new());
 
     public Config Validate()

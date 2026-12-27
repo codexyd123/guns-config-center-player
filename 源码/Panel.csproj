@@ -10,8 +10,9 @@
     <UseSharedCompilation>false</UseSharedCompilation>
     <DebugType>none</DebugType>
     <PublishSingleFile>true</PublishSingleFile>
-<Product>GUNS 配置中心 · 玩家版</Product>
-    <Version>2.1.0</Version>
+    <ApplicationIcon>../Web/app.ico</ApplicationIcon>
+    <Product>GUNS 配置中心 · 玩家版</Product>
+    <Version>2.1.1</Version>
     <SelfContained>true</SelfContained>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
