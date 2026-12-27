@@ -2,7 +2,9 @@
 
 《枪，血，意大利黑手党 2》（Guns, Gore and Cannoli 2）的非官方离线单人配置工具。适用于已安装兼容 Steam 版游戏的 Windows 10 / 11 x64 电脑。
 
-**[下载玩家版 2.1.1 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.1/GunsPlayer-v2.1.1-win-x64.zip)** · [版本与校验文件](https://github.com/codexyd123/guns-config-center-player/releases/latest) · [使用说明](源码/使用说明.txt)
+**GUNS Config Center (Player Edition)** is an unofficial tool for the offline single-player campaign in *Guns, Gore and Cannoli 2*. Choose your starting loadout, tune damage and fire rate for each of the 11 weapons, and try custom skins with matching ammo effects. You can also adjust the size of zombie hordes and set rewards for kill streaks.
+
+**[下载玩家版 / Download v2.1.1 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.1/GunsPlayer-v2.1.1-win-x64.zip)** · [English quick start](#english-quick-start) · [版本与校验文件 / Releases and checksums](https://github.com/codexyd123/guns-config-center-player/releases/latest) · [使用说明](源码/使用说明.txt)
 
 从发行页选择 `GunsPlayer-v2.1.1-win-x64.zip`。GitHub 自动生成的 Source code 压缩包面向开发者。玩家包自带运行环境，不需要安装 .NET、Git 或 Python。
 
@@ -61,3 +63,16 @@ dotnet .\验证\bin\Release\net10.0\GunsTests.dll player --game $game
 遇到问题请在 [Issues](https://github.com/codexyd123/guns-config-center-player/issues) 留下工具版本、操作步骤和提示文字，遮住本机路径，无需上传游戏、备份或存档。
 
 原创代码和文档使用 [MIT 许可](LICENSE.txt)。自制美术、皮肤差异数据和子弹资源仅供本工具使用。第三方组件遵循[各自的许可](THIRD-PARTY-NOTICES.txt)。游戏及原版素材归各自权利人所有。
+
+## English quick start
+
+You'll need **Windows 10 or 11 (x64)** and a compatible Steam installation of *Guns, Gore and Cannoli 2*. The player ZIP includes the runtime. The interface is in Chinese, so the steps below include the button labels you'll see on screen.
+
+1. **Unpack the tool.** Close the game. Download `GunsPlayer-v2.1.1-win-x64.zip` from the [release page](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.1.1) and extract the entire ZIP to a new writable folder outside the game directory.
+2. **Find the game.** Double-click `GunsPlayer.exe` to open the local configuration page in your browser. Check the Steam path in the lower left. If detection fails, click **选择游戏文件夹** (Select game folder) and choose the folder containing `ggc2.exe`.
+3. **Customize your campaign.** Select a weapon to change its stats and appearance. Under **玩法** (Gameplay), you can enable Horde Mode and Kill Streak Rewards. Both are off by default.
+4. **Apply and play.** Click **保存** (Save) to store a local preset. To update the game files, click **应用配置** (Apply settings) and select **应用配置** again to confirm. Launch the offline campaign from Steam. To get your starting weapons, start a new game or begin at the warehouse in the first level.
+
+**Restore the original game** before playing online, updating the game, or switching mods. Skins can appear in other modes. Close the game, click **原版** (Original), then confirm with **还原原版** (Restore). Keep the backup the tool creates when you first apply settings. The tool leaves your save files untouched.
+
+The original code and documentation use the [MIT License](LICENSE.txt). Custom artwork, skin patches, and ammo assets are for use only with this tool.
