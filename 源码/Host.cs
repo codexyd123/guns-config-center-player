@@ -8,7 +8,8 @@ internal static class PanelHost
 {
     static T Parse<T>(byte[] body) where T: class =>
         JsonSerializer.Deserialize<T>(body,Text.Json) ?? throw new InvalidDataException("请检查配置内容。");
-    public static async Task Run(Library library,bool launch=true,Func<string?,string?>? pick=null)
+    public static async Task Run(Library library,bool launch=true,Func<string?,string?>? pick=null,
+        Action<string>? ready=null,CancellationToken shutdown=default)
     {
         var builder=WebApplication.CreateSlimBuilder(new WebApplicationOptions{Args=[],ContentRootPath=AppContext.BaseDirectory});
         builder.Logging.ClearProviders();
@@ -17,7 +18,7 @@ internal static class PanelHost
             k.Limits.MaxRequestBodySize=8192;
             k.Listen(IPAddress.Loopback,0);
         });
-        var app=builder.Build();
+        await using var app=builder.Build();
         var resources=new Dictionary<string,(byte[] data,string type)>();
         var assembly=Assembly.GetExecutingAssembly();
         foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("UI.")))
@@ -66,20 +67,32 @@ internal static class PanelHost
             Interlocked.Exchange(ref last,Environment.TickCount64);
             Interlocked.Exchange(ref closeAfter,0);
             clients[client]=last;
+            // Keep each tab's responses in its own language, even during simultaneous requests.
+            bool english=request.Headers["X-Guns-Language"]=="en";
+            Snapshot Localize(Snapshot state)=>english ? PanelLanguage.English(state) : state;
             try
             {
-                if (request.Method=="GET" && item=="state")
-                    await response.WriteAsJsonAsync(library.State());
+                if(request.Method=="GET" && item=="language")
+                    await response.WriteAsJsonAsync(new {language=PanelLanguage.Read(library.LanguageFile)});
+                else if(request.Method=="POST" && request.HasJsonContentType() && item=="language")
+                {
+                    var preference=await request.ReadFromJsonAsync<PanelLanguage>(Text.Json)
+                        ?? throw new InvalidDataException(PanelLanguage.Invalid);
+                    preference.Save(library.LanguageFile);
+                    await response.WriteAsJsonAsync(preference);
+                }
+                else if(request.Method=="GET" && item=="state")
+                    await response.WriteAsJsonAsync(Localize(library.State()));
                 else if(request.Method=="POST" && item=="rescan")
-                    await response.WriteAsJsonAsync(await Task.Run(library.Rescan));
+                    await response.WriteAsJsonAsync(Localize(await Task.Run(library.Rescan)));
                 else if(request.Method=="GET" && item=="ping")
                     response.StatusCode=204;
                 else if(request.Method=="POST" && item=="locate")
                 {
                     // The path comes from the Windows folder window, never from the request.
-                    var folder=await Task.Run(()=>(pick??FolderDialog.Pick)(library.Game));
+                    var folder=await Task.Run(()=>pick!=null ? pick(library.Game) : FolderDialog.Pick(library.Game,english));
                     if(folder!=null) library.UseGame(folder);
-                    await response.WriteAsJsonAsync(new {changed=folder!=null,state=library.State()});
+                    await response.WriteAsJsonAsync(new {changed=folder!=null,state=Localize(library.State())});
                 }
                 else if(request.Method=="POST" && item=="export")
                 {
@@ -94,7 +107,7 @@ internal static class PanelHost
                     var changed=true;
                     if(item=="save") library.Save(Parse<Config>(body.ToArray()));
                     else { var req=Parse<ApplyRequest>(body.ToArray()); changed=await Task.Run(()=>library.Apply(req)); }
-                    await response.WriteAsJsonAsync(new {changed,state=library.State()});
+                    await response.WriteAsJsonAsync(new {changed,state=Localize(library.State())});
                 }
                 else response.StatusCode=404;
             }
@@ -102,6 +115,8 @@ internal static class PanelHost
             {
                 var message=ex switch
                 {
+                    JsonException or BadHttpRequestException when item=="language" => PanelLanguage.Invalid,
+                    IOException or UnauthorizedAccessException when item=="language" => "无法保存语言偏好，请检查配置中心目录是否可写。",
                     InvalidDataException => ex.Message,
                     UnauthorizedAccessException => "当前目录不可写，请检查配置和游戏目录权限。",
                     IOException => string.IsNullOrEmpty(ex.Message)||!ex.Message.StartsWith("另一个窗口")?"无法读写文件，请退出游戏，并关闭正在使用切换记录的程序。":ex.Message,
@@ -109,24 +124,26 @@ internal static class PanelHost
                     _=>"处理配置时出错，请检查游戏文件是否完整。"
                 };
                 response.StatusCode=400;
-                await response.WriteAsJsonAsync(new{error=message});
-                if(!launch) Console.Error.WriteLine(ex);
+                await response.WriteAsJsonAsync(new{error=english ? PanelLanguage.English(message) : message});
+                if(!launch && ready==null) Console.Error.WriteLine(ex);
             }
         });
         await app.StartAsync();
         origin=app.Urls.Single();
         string address=origin+prefix;
         if(launch) Process.Start(new ProcessStartInfo(address){UseShellExecute=true});
+        else if(ready!=null) ready(address);
         else Console.WriteLine("URL "+address);
+        var lifetime=app.Lifetime;
         _=Task.Run(async ()=>{
-            while(!app.Lifetime.ApplicationStopping.IsCancellationRequested)
+            while(!lifetime.ApplicationStopping.IsCancellationRequested)
             {
                 await Task.Delay(2500);
                 var close=Interlocked.Read(ref closeAfter);
                 if ((close>0 && Environment.TickCount64>close) || Environment.TickCount64-Interlocked.Read(ref last)>1800000)
-                { app.Lifetime.StopApplication(); return; }
+                { lifetime.StopApplication(); return; }
             }
         });
-        await app.WaitForShutdownAsync();
+        await app.WaitForShutdownAsync(shutdown);
     }
 }

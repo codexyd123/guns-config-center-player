@@ -25,6 +25,7 @@ internal sealed class Library
         if(managed!=null) CheckTestTarget(managed);
     }
     string ConfigFile => Path.Combine(home,"枪械配置.json");
+    internal string LanguageFile => Path.Combine(home,"ui-language.txt");
     string LogFile => Path.Combine(home,"切换记录.csv");
     static string LocationFile(string home) => Path.Combine(home,"游戏位置.txt");
     string Managed => managed ?? throw new InvalidDataException(NoGame);

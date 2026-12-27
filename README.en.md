@@ -4,53 +4,55 @@
 
 Choose your starting loadout, customize each of the 11 weapons, and take on larger zombie hordes in the **offline single-player campaign** of *Guns, Gore and Cannoli 2*. The tool finds your Steam installation automatically and opens a local control panel in your browser.
 
-**[Download v2.1.1 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.1/GunsPlayer-v2.1.1-win-x64.zip)** · [Releases and checksums](https://github.com/codexyd123/guns-config-center-player/releases) · [Bundled guide in Chinese](源码/使用说明.txt)
+**[Download v2.2.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.2.0/GunsPlayer-v2.2.0-win-x64.zip)** · [Releases and checksums](https://github.com/codexyd123/guns-config-center-player/releases) · [Bilingual guide](源码/使用说明.txt)
 
 [Quick start](#quick-start) · [Features and example](#features) · [Backup and restore](#backup-and-compatibility) · [FAQ](#faq) · [Build and test](#build-from-source) · [Feedback and licensing](#feedback-and-licensing)
 
 ## Downloads and requirements
 
-This unofficial tool requires **Windows 10 or 11 (x64)** and a compatible Steam installation of the game. The package excludes the game, original preview images, and player backups. The interface is in Simplified Chinese. The instructions below include the labels you'll see on screen.
+This unofficial tool requires **Windows 10 or 11 (x64)** and a compatible Steam installation of the game. The package excludes the game, original preview images, and player backups. The interface supports English and Simplified Chinese.
+
+**Switching languages** — Choose **English** or **中文** at the top right. The current page, skin and unsaved edits stay in place. The first launch uses Simplified Chinese for browsers set to Chinese and English otherwise. The app remembers your choice in `ui-language.txt` next to the executable. Switching languages leaves your game and weapon preset untouched.
 
 | Edition | What you get |
 | --- | --- |
-| [Player Edition 2.1.1](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.1.1) | Weapon settings, gameplay modes, custom skins, matching ammo effects, and previews. Recommended for most players. |
-| [Basic Edition 2.1.0](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.0/GunsPlayer-v2.1.0-win-x64.zip) | Weapon settings and gameplay modes without the custom artwork. |
+| [Player Edition 2.2.0](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.2.0) | English and Chinese UI, weapon settings, gameplay modes, custom skins, matching ammo effects, and previews. Recommended for most players. |
+| [Basic Edition 2.1.0](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.0/GunsPlayer-v2.1.0-win-x64.zip) | Chinese interface only. Weapon settings and gameplay modes without custom artwork. |
 
 Download the file ending in `win-x64.zip`. It includes the runtime, so you can run it without installing .NET, Git, or Python. GitHub's **Source code** archives are for developers. If you try both editions, extract them into separate folders and keep their configuration files separate.
 
 The release packages are unsigned. To verify the download, run the following PowerShell command in the folder containing the ZIP. Compare the hash with the value in the matching `.zip.sha256` file on the same release page.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.1.1-win-x64.zip
+Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.2.0-win-x64.zip
 ```
 
 ## Quick start
 
-**Review the preset before applying it.** The default preset in v2.1.1 starts you with all 11 weapons and the MG42 in hand. Every weapon has unlimited reserve ammo and deals double damage. The MG42 uses the M249 skin by default.
+**Review the preset before applying it.** The default preset in v2.2.0 starts you with all 11 weapons and the MG42 in hand. Every weapon has unlimited reserve ammo and deals double damage. The MG42 uses the M249 skin by default.
 
 1. **Close the game.** Extract the entire ZIP to a new folder you can write to, outside the game directory.
-2. **Double-click `GunsPlayer.exe`.** Check the game path in the lower left of the browser window. If the tool cannot find the game, click **刷新状态** (Refresh) or **选择游戏文件夹** (Select game folder) and choose the folder containing `ggc2.exe`.
-3. **Choose a weapon** in the sidebar and adjust its stats and appearance. Click **保存** (Save) to store your preset locally in `枪械配置.json`. Opening the tool, browsing the settings, and saving a preset leave the game files unchanged.
-4. **Apply and play.** Click **应用配置** (Apply settings), then click **应用配置** again to confirm. Launch the offline campaign from Steam. To receive your starting weapons, begin a new game or start at the warehouse in the first level. Resuming an existing save keeps its current weapons.
+2. **Double-click `GunsPlayer.exe`.** Check the game path in the lower left of the browser window. If the tool cannot find the game, click **Refresh status** or **Select game folder** and choose the folder containing `ggc2.exe`.
+3. **Choose a weapon** in the sidebar and adjust its stats and appearance. Click **Save** to store your preset locally in `枪械配置.json`. Opening the tool, browsing the settings, and saving a preset leave the game files unchanged.
+4. **Apply and play.** Click **Apply settings**, then click **Apply settings** again to confirm. Launch the offline campaign from Steam. To receive your starting weapons, begin a new game or start at the warehouse in the first level. Resuming an existing save keeps its current weapons.
 
-**Restore the original game before playing online, updating the game, or switching mods.** Skins can appear in other modes. Close the game, click **原版** (Original) at the top, then **还原原版** (Restore). The tool keeps your preset and never reads or changes your save files.
+**Restore the original game before playing online, updating the game, or switching mods.** Skins can appear in other modes. Close the game, click **Original** at the top, then **Restore original**. The tool keeps your preset and never reads or changes your save files.
 
 ## Features
 
 | Panel | What you can change |
 | --- | --- |
 | 11 weapons | Starting inventory, unlimited reserve ammo, reloads, magazine capacity, damage, fire rate, penetration, knockback, health on kill, and headshot slow motion. Options vary by weapon. |
-| 外观 (Appearance) | Custom skins, some with matching bullets and casings. Single and dual pistols share skins. The original look and some machine gun skins display a model name in place of a preview. |
-| 通用设置 (General) | Starting weapon in hand, health on melee kills, slow motion speed, duration, and cooldown. You can also view recent configuration changes. |
-| 玩法 (Gameplay) | Horde size, enemy speed, health, and the active enemy cap, plus the kill streak window and three reward thresholds. Both modes are disabled by default. You can enable either or both. |
+| Appearance | Custom skins, some with matching bullets and casings. Single and dual pistols share skins. The original look and some machine gun skins display a model name in place of a preview. |
+| General | Starting weapon in hand, health on melee kills, slow motion speed, duration, and cooldown. You can also view recent configuration changes. |
+| Gameplay | Horde size, enemy speed, health, and the active enemy cap, plus the kill streak window and three reward thresholds. Both modes are disabled by default. You can enable either or both. |
 
 ### Start with the MG42 and triple the horde
 
-1. Select **机枪** (Machine gun) and enable **开局携带** (Start with this weapon). Under **通用设置 → 开局手持** (General → Starting weapon), choose **机枪**. For the original MG42 look, choose **原版外观** under **外观**.
-2. In **玩法 → 尸潮模式** (Gameplay → Horde Mode), turn on **打开尸潮**. The default settings triple the enemy count, increase speed to 1.2×, keep health at 1×, and cap active enemies at 40. If the game stutters, lower the enemy count and the cap.
-3. Under **连杀奖励** (Kill Streak Rewards), turn on **打开连杀**. By default, you have 3 seconds to land the next kill. At 5 kills, your fire rate rises to 1.5× until the streak ends. Slow motion triggers every 10 kills, and an explosion goes off around you every 20 kills. Set a threshold to 0 to disable that reward.
-4. Click **应用配置**, confirm, and start at the warehouse in the first level.
+1. Select **Machine gun** and enable **Start with this weapon**. Under **General → Starting weapon**, choose **Machine gun**. For the original MG42 look, choose **Original skin** under **Appearance**.
+2. In **Gameplay → Horde mode**, turn on **Enable hordes**. The default settings triple the enemy count, increase speed to 1.2×, keep health at 1×, and cap active enemies at 40. If the game stutters, lower the enemy count and the cap.
+3. Under **Kill streak rewards**, turn on **Enable kill streaks**. By default, you have 3 seconds to land the next kill. At 5 kills, your fire rate rises to 1.5× until the streak ends. Slow motion triggers every 10 kills, and an explosion goes off around you every 20 kills. Set a threshold to 0 to disable that reward.
+4. Click **Apply settings**, confirm, and start at the warehouse in the first level.
 
 ## Backup and compatibility
 
@@ -68,30 +70,31 @@ If the game files, assets, or backup fail validation, the tool stops before appl
 
 **Why did my settings have no effect?**
 
-Check the game path in the lower left, close the game, then click **应用配置** and confirm. **保存** only saves the preset. Starting weapons also require a new game or a fresh start at the first warehouse.
+Check the game path in the lower left, close the game, then click **Apply settings** and confirm. **Save** only saves the preset. Starting weapons also require a new game or a fresh start at the first warehouse.
 
 **Why is magazine capacity unavailable?**
 
-Turn off **免换弹** (No reload) to adjust **弹夹** (Magazine). The machine gun and flamethrower normally skip reloads, but you can give them a magazine.
+Turn off **No reload** to adjust **Magazine**. The machine gun and flamethrower normally skip reloads, but you can give them a magazine.
 
 **Can I copy one weapon's settings to the others?**
 
-Select the weapon and click **数值用到全部枪 → 复制数值** (Apply values to all weapons → Copy values). Each weapon keeps its skin. Some settings depend on the weapon type. Review the changes and click **应用配置**.
+Select the weapon and click **Copy to all weapons → Copy values**. Each weapon keeps its skin. Some settings depend on the weapon type. Review the changes and click **Apply settings**.
 
 **How do I share a preset?**
 
-The control panel listens only on the loopback interface. The tool keeps settings, manually selected paths, and configuration history next to the executable. Choose **导出便携包** (Export portable package) to share the current preset. The export excludes game files, local game paths, saves, and the original backup.
+The control panel listens only on the loopback interface. The tool keeps settings, manually selected paths, and configuration history next to the executable. Choose **Export ZIP** to share the current preset. The export excludes language preferences, game files, local game paths, saves, and the original backup.
 
 ## Build from source
 
-Install the .NET 10 SDK and PowerShell 7 on Windows x64. Run these commands from the repository root. The first build restores Mono.Cecil from NuGet. You can build the player ZIP and run the game detection test without a copy of the game.
+Install the .NET 10 SDK and PowerShell 7 on Windows x64. Run these commands from the repository root. The first build restores Mono.Cecil from NuGet. You can build the player ZIP and test game detection and language switching without a copy of the game.
 
 ```powershell
 .\build-player.ps1
 dotnet run --project .\验证\Tests.csproj -c Release -- finder
+dotnet run --project .\验证\Tests.csproj -c Release -- language
 ```
 
-The [build script](build-player.ps1) produces a ZIP with the default settings and a `.zip.sha256` file in `dist`. It checks the archive contents and the executable's hash. The repository includes the web interface, skin patches, ammo assets, and the compiled gameplay module. A successful detection test prints `PASS: finder`.
+The [build script](build-player.ps1) produces a ZIP with the default settings and a `.zip.sha256` file in `dist`. It checks the archive contents and the executable's hash. The repository includes the web interface, skin patches, ammo assets, and the compiled gameplay module. The `finder` test checks game detection. The `language` test checks persistence, translated messages and the contents of exports.
 
 ### Test applying and restoring settings
 

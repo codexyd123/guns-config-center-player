@@ -4,94 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>GUNS 配置中心 · 玩家版</title>
+<title data-i18n="title"></title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
+<script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <div id="screen" hidden></div>
-<aside id="rail" aria-label="选择枪械">
-  <div class="brand"><img alt="" src="mark.svg"><b>GUNS</b><span>配置中心 · 玩家版</span><button id="railClose" class="icon mobile" aria-label="关闭枪械列表" data-icon="close"></button></div>
+<aside id="rail" data-label="chooseWeapon">
+  <div class="brand"><img alt="" src="mark.svg"><b>GUNS</b><span data-i18n="brand"></span><button id="railClose" class="icon mobile" data-label="closeList" data-icon="close"></button></div>
   <div class="list">
     <div id="guns"></div>
-    <button id="common" class="entry" data-page="common"><span class="thumb" data-icon="sliders"></span><span class="entryText"><b>通用设置</b><small>手持、近战、慢动作</small></span><i></i></button>
-    <button id="modes" class="entry" data-page="modes"><span class="thumb" data-icon="crowd"></span><span class="entryText"><b>玩法</b><small id="modesInfo"></small></span><i></i></button>
+    <button id="common" class="entry" data-page="common"><span class="thumb" data-icon="sliders"></span><span class="entryText"><b data-i18n="general"></b><small data-i18n="generalHint"></small></span><i></i></button>
+    <button id="modes" class="entry" data-page="modes"><span class="thumb" data-icon="crowd"></span><span class="entryText"><b data-i18n="gameplay"></b><small id="modesInfo"></small></span><i></i></button>
   </div>
   <button id="gamePath" data-icon="folder"><span></span></button>
-  <div class="sideBottom"><button id="guide" data-icon="book">使用说明</button><button id="export" data-icon="export">导出便携包</button></div>
+  <div class="sideBottom"><button id="guide" data-icon="book"><span data-i18n="guide"></span></button><button id="export" data-icon="export"><span data-i18n="export"></span></button></div>
 </aside>
 <div class="main">
   <header>
-    <button id="menu" class="mobile icon" data-icon="menu" aria-label="打开枪械列表"></button>
-    <div class="versions" role="group" aria-label="游戏版本">
-      <button id="toStock" data-version="stock" aria-pressed="false" disabled><i></i>原版</button>
-      <button id="toNew" data-version="new" aria-pressed="false" disabled><i></i>自定义</button>
+    <button id="menu" class="mobile icon" data-icon="menu" data-label="openList"></button>
+    <div class="versions" role="group" data-label="version">
+      <button id="toStock" data-version="stock" aria-pressed="false" disabled><i></i><span data-i18n="stock"></span></button>
+      <button id="toNew" data-version="new" aria-pressed="false" disabled><i></i><span data-i18n="custom"></span></button>
     </div>
     <span id="status" role="status"></span>
-    <span id="test" hidden>测试副本</span>
-    <button id="refresh" class="icon" data-icon="refresh" title="刷新状态" aria-label="刷新状态"></button>
+    <span id="test" hidden data-i18n="test"></span>
+    <div class="languages" role="group" data-label="language">
+      <button id="langZh" lang="zh-CN" aria-pressed="false" disabled>中文</button>
+      <button id="langEn" lang="en" aria-pressed="false" disabled>English</button>
+    </div>
+    <button id="refresh" class="icon" data-icon="refresh" data-title="refresh" data-label="refresh"></button>
   </header>
   <div id="content">
-    <div id="notice" role="status">正在查找 Steam 游戏并检查版本…</div>
+    <div id="notice" role="status"></div>
     <main id="gunPage" hidden>
       <section class="hero">
         <div class="plot"><i></i><div id="art"></div><div id="round"><b></b><img alt=""></div><span id="artName"></span></div>
         <div class="intro">
           <h1 id="gunName"></h1>
           <p id="gunInfo"></p>
-          <div class="toggle"><span><b>开局携带</b><small id="startHint"></small></span><button id="start" class="switch" role="switch" aria-label="开局携带" aria-checked="false"></button></div>
-          <div class="toggle"><span><b>无限备弹</b><small id="ammoHint"></small></span><button id="ammo" class="switch" role="switch" aria-label="无限备弹" aria-checked="false"></button></div>
-          <div class="toggle"><span><b>免换弹</b><small id="noReloadHint"></small></span><button id="noReload" class="switch" role="switch" aria-label="免换弹" aria-checked="false"></button></div>
+          <div class="toggle"><span><b data-i18n="start"></b><small id="startHint"></small></span><button id="start" class="switch" role="switch" data-label="start" aria-checked="false"></button></div>
+          <div class="toggle"><span><b data-i18n="ammo"></b><small id="ammoHint"></small></span><button id="ammo" class="switch" role="switch" data-label="ammo" aria-checked="false"></button></div>
+          <div class="toggle"><span><b data-i18n="noReload"></b><small id="noReloadHint"></small></span><button id="noReload" class="switch" role="switch" data-label="noReload" aria-checked="false"></button></div>
         </div>
       </section>
       <section class="card" id="lookCard">
-        <h2>外观<small id="lookNote"></small></h2>
-        <div id="looks" role="group" aria-label="选择外观"></div>
+        <h2><span data-i18n="appearance"></span><small id="lookNote"></small></h2>
+        <div id="looks" role="group" data-label="chooseLook"></div>
       </section>
       <div class="grid">
-        <section class="card"><h2><span data-icon="aim"></span>火力</h2><div class="params" id="fire"></div></section>
-        <section class="card"><h2><span data-icon="pulse"></span>战斗效果</h2>
-          <div class="params" id="effect"><div class="toggle" id="slowRow"><span><b>爆头慢动作</b><small>快慢和时长在通用设置里调</small></span><button id="slow" class="switch" role="switch" aria-label="爆头慢动作" aria-checked="false"></button></div></div>
-          <p class="note" id="effectNote">火焰和爆炸不能爆头，也没有子弹穿透。</p>
+        <section class="card"><h2><span data-icon="aim"></span><span data-i18n="firepower"></span></h2><div class="params" id="fire"></div></section>
+        <section class="card"><h2><span data-icon="pulse"></span><span data-i18n="effects"></span></h2>
+          <div class="params" id="effect"><div class="toggle" id="slowRow"><span><b data-i18n="slow"></b><small data-i18n="slowHint"></small></span><button id="slow" class="switch" role="switch" data-label="slow" aria-checked="false"></button></div></div>
+          <p class="note" id="effectNote" data-i18n="noHeadshots"></p>
         </section>
       </div>
     </main>
     <main id="commonPage" hidden>
-      <h1>通用设置</h1>
+      <h1 data-i18n="general"></h1>
       <div class="grid">
-        <section class="card"><h2><span data-icon="case"></span>开局与近战</h2><div class="params" id="melee">
-          <div class="param pick"><label for="held">开局手持</label><select id="held"></select></div></div>
-          <p class="note">这里只能选已经打开「开局携带」的枪。</p></section>
-        <section class="card"><h2><span data-icon="timer"></span>爆头慢动作</h2><div class="params" id="time"></div>
-          <p class="note" id="timeNote"></p><p id="timeError" role="alert" hidden>触发间隔不能短于持续时长。</p></section>
+        <section class="card"><h2><span data-icon="case"></span><span data-i18n="loadout"></span></h2><div class="params" id="melee">
+          <div class="param pick"><label for="held" data-i18n="held"></label><select id="held"></select></div></div>
+          <p class="note" data-i18n="heldHint"></p></section>
+        <section class="card"><h2><span data-icon="timer"></span><span data-i18n="slow"></span></h2><div class="params" id="time"></div>
+          <p class="note" id="timeNote"></p><p id="timeError" role="alert" hidden data-i18n="timeError"></p></section>
       </div>
-      <section class="card history"><h2><span data-icon="history"></span>最近切换</h2><div id="rows"></div></section>
+      <section class="card history"><h2><span data-icon="history"></span><span data-i18n="history"></span></h2><div id="rows"></div></section>
     </main>
     <main id="modesPage" hidden>
-      <h1>玩法</h1>
+      <h1 data-i18n="gameplay"></h1>
       <div class="grid">
-        <section class="card"><h2><span data-icon="crowd"></span>尸潮模式</h2><div class="params" id="horde">
-          <div class="toggle"><span><b>打开尸潮</b><small>关卡每放一个敌人，镜头外就再来一批</small></span><button id="hordeOn" class="switch" role="switch" aria-label="打开尸潮" aria-checked="false"></button></div></div>
-          <p class="note">首领、指挥官和队友不受影响。敌人知道你在哪里，会直接冲过来。</p></section>
-        <section class="card"><h2><span data-icon="bolt"></span>连杀奖励</h2><div class="params" id="streak">
-          <div class="toggle"><span><b>打开连杀</b><small>右上角显示连杀数，断了就清零</small></span><button id="streakOn" class="switch" role="switch" aria-label="打开连杀" aria-checked="false"></button></div></div>
-          <p class="note">射速加快会一直保持到连杀中断。慢动作和爆炸每满这么多杀就来一次。爆炸不会伤到你和队友。</p></section>
+        <section class="card"><h2><span data-icon="crowd"></span><span data-i18n="horde"></span></h2><div class="params" id="horde">
+          <div class="toggle"><span><b data-i18n="hordeOn"></b><small data-i18n="hordeHint"></small></span><button id="hordeOn" class="switch" role="switch" data-label="hordeOn" aria-checked="false"></button></div></div>
+          <p class="note" data-i18n="hordeNote"></p></section>
+        <section class="card"><h2><span data-icon="bolt"></span><span data-i18n="streak"></span></h2><div class="params" id="streak">
+          <div class="toggle"><span><b data-i18n="streakOn"></b><small data-i18n="streakHint"></small></span><button id="streakOn" class="switch" role="switch" data-label="streakOn" aria-checked="false"></button></div></div>
+          <p class="note" data-i18n="streakNote"></p></section>
       </div>
-      <p class="note">两种玩法可以一起开，只在离线单人战役里生效。</p>
+      <p class="note" data-i18n="modesNote"></p>
     </main>
   </div>
   <footer id="actions" hidden><div>
     <button id="reset" class="quiet" data-icon="restore"><span></span></button>
     <button id="all" class="quiet" data-icon="copy"><span></span></button>
     <span id="dirty" aria-live="polite"></span>
-    <div class="buttons"><button id="save" class="secondary" data-icon="save">保存</button><button id="apply" class="primary"></button></div>
+    <div class="buttons"><button id="save" class="secondary" data-icon="save"><span data-i18n="save"></span></button><button id="apply" class="primary"></button></div>
   </div></footer>
 </div>
 <dialog id="dialog" aria-labelledby="modalTitle">
-  <div class="modalHead"><h2 id="modalTitle"></h2><button class="icon" data-icon="close" aria-label="关闭" id="close"></button></div>
+  <div class="modalHead"><h2 id="modalTitle"></h2><button class="icon" data-icon="close" data-label="close" id="close"></button></div>
   <div id="modalBody"></div>
-  <div class="modalActions"><button class="secondary" id="cancel">取消</button><button class="primary" id="confirm">确定</button></div>
+  <div class="modalActions"><button class="secondary" id="cancel" data-i18n="cancel"></button><button class="primary" id="confirm" data-i18n="ok"></button></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 </body>

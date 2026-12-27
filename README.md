@@ -5,32 +5,34 @@
 
 为《枪，血，意大利黑手党 2》（Guns, Gore and Cannoli 2）的**离线单人战役**选择开局装备，单独调整 11 种枪械的属性和外观，或开启尸潮与连杀奖励。配置页面在本机浏览器中运行，工具会自动查找 Steam 游戏目录。
 
-**[下载玩家版 v2.1.1 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.1/GunsPlayer-v2.1.1-win-x64.zip)** · [发行记录与校验文件](https://github.com/codexyd123/guns-config-center-player/releases) · [随包使用说明](源码/使用说明.txt)
+**[下载玩家版 v2.2.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.2.0/GunsPlayer-v2.2.0-win-x64.zip)** · [发行记录与校验文件](https://github.com/codexyd123/guns-config-center-player/releases) · [随包中英文说明](源码/使用说明.txt)
 
 [第一次使用](#quick-start) · [功能与示例](#features) · [备份与还原](#backup-and-compatibility) · [常见问题](#faq) · [构建与测试](#build-from-source) · [反馈与许可](#feedback-and-licensing)
 
 ## 下载与运行环境
 
-这是非官方工具，需要 **Windows 10 或 11（x64）** 和已安装的兼容 Steam 版游戏。工具不包含游戏本体、原版预览图或玩家备份。界面为简体中文。
+这是非官方工具，需要 **Windows 10 或 11（x64）** 和已安装的兼容 Steam 版游戏。工具不包含游戏本体、原版预览图或玩家备份。支持简体中文和英文。
+
+**切换界面语言**　点击右上角的 **中文 / English** 即可切换。当前页面、皮肤和未保存的参数都会保留。首次启动时，中文浏览器显示简体中文，其他浏览器显示英文。手动选择后，工具会把偏好记在程序旁的 `ui-language.txt`，下次打开时自动使用。切换语言无需应用配置，也不会修改游戏文件。
 
 | 版本 | 适用场景 |
 | --- | --- |
-| [玩家版 2.1.1](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.1.1) | 包含枪械设置、玩法、自制皮肤、配套弹药和预览图。推荐首次使用的玩家选择。 |
-| [基础版 2.1.0](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.0/GunsPlayer-v2.1.0-win-x64.zip) | 只需要枪械设置和玩法时可选，不含自制美术资源。 |
+| [玩家版 2.2.0](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.2.0) | 中英文界面，包含枪械设置、玩法、自制皮肤、配套弹药和预览图。推荐首次使用的玩家选择。 |
+| [基础版 2.1.0](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.0/GunsPlayer-v2.1.0-win-x64.zip) | 中文界面，提供枪械设置和玩法，不含自制美术资源。 |
 
 下载名称以 `win-x64.zip` 结尾的玩家包，里面已包含运行环境，无需安装 .NET、Git 或 Python。GitHub 自动生成的 **Source code** 压缩包供开发者构建使用。两个版本任选其一。如果都要试，请分别解压，避免混用配置文件。
 
 发行包未做代码签名。可在下载目录中运行以下 PowerShell 命令，将输出的哈希值与同一发行页上 `.zip.sha256` 文件中的值对照。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.1.1-win-x64.zip
+Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.2.0-win-x64.zip
 ```
 
 <a name="quick-start"></a>
 
 ## 第一次使用
 
-**首次应用前请检查预设。** 玩家版 2.1.1 的默认预设让你开局携带全部 11 种枪械，手持 MG42。所有枪械均开启无限备弹，伤害设为 2 倍。MG42 默认使用 M249 外观。
+**首次应用前请检查预设。** 玩家版 2.2.0 的默认预设让你开局携带全部 11 种枪械，手持 MG42。所有枪械均开启无限备弹，伤害设为 2 倍。MG42 默认使用 M249 外观。
 
 1. **退出游戏。** 把完整 ZIP 解压到游戏目录之外、可以写入的新文件夹。
 2. **双击 `GunsPlayer.exe`。** 默认浏览器会打开配置页。检查左下角的游戏路径，找不到时点 **刷新状态**，或点 **选择游戏文件夹**，选中包含 `ggc2.exe` 的文件夹。
@@ -89,20 +91,21 @@ Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.1.1-win-x64.zip
 
 **可以分享预设吗？**
 
-可以。配置页只监听本机回环地址。配置、手动选择的游戏路径和切换记录保存在程序旁边。用 **导出便携包** 分享当前配置，包内不含游戏文件、本机游戏路径、存档或原版备份。
+可以。配置页只监听本机回环地址。配置、手动选择的游戏路径和切换记录保存在程序旁边。用 **导出便携包** 分享当前配置，包内不含语言偏好、游戏文件、本机游戏路径、存档或原版备份。
 
 <a name="build-from-source"></a>
 
 ## 从源码构建
 
-在 Windows x64 上安装 .NET 10 SDK 和 PowerShell 7，从仓库根目录运行以下命令。首次构建需要从 NuGet 还原 Mono.Cecil。构建玩家包和运行目录识别测试都无需游戏文件。
+在 Windows x64 上安装 .NET 10 SDK 和 PowerShell 7，从仓库根目录运行以下命令。首次构建需要从 NuGet 还原 Mono.Cecil。构建玩家包、测试目录识别和语言切换都无需游戏文件。
 
 ```powershell
 .\build-player.ps1
 dotnet run --project .\验证\Tests.csproj -c Release -- finder
+dotnet run --project .\验证\Tests.csproj -c Release -- language
 ```
 
-[构建脚本](build-player.ps1) 会在 `dist` 中生成带默认配置的玩家版 ZIP 和 `.zip.sha256` 文件，并检查包内文件及可执行文件的哈希值。仓库已包含前端、外观差异数据、弹药资源和编译好的玩法模块。目录识别测试通过时会输出 `PASS: finder`。
+[构建脚本](build-player.ps1) 会在 `dist` 中生成带默认配置的玩家版 ZIP 和 `.zip.sha256` 文件，并检查包内文件及可执行文件的哈希值。仓库已包含前端、外观差异数据、弹药资源和编译好的玩法模块。`finder` 检查游戏识别，`language` 检查语言记忆、双语提示和导出内容。
 
 ### 测试应用与还原
 

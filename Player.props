@@ -1,7 +1,7 @@
 <Project>
   <ItemGroup>
     <PackageReference Include="Mono.Cecil" Version="0.11.5" />
-    <EmbeddedResource Include="../Web/index.html;../Web/app.js;../Web/style.css;../Web/mark.svg;../Web/ak47-ak12.webp;
+    <EmbeddedResource Include="../Web/index.html;../Web/i18n.js;../Web/app.js;../Web/style.css;../Web/mark.svg;../Web/ak47-ak12.webp;
                               ../Web/ak47-ak12g.webp;
                               ../Web/ak47-akm.webp;
                               ../Web/ak47-desert.webp;

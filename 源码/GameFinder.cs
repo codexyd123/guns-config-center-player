@@ -122,13 +122,13 @@ internal static class GameFinder
 internal static class FolderDialog
 {
     static int open;
-    public static string? Pick(string? start)
+    public static string? Pick(string? start,bool english=false)
     {
         if(Interlocked.Exchange(ref open,1)==1) throw new InvalidDataException("选择文件夹的窗口已经打开，请在任务栏中查看。");
         string? result=null; Exception? error=null;
         try
         {
-            var thread=new Thread(()=>{ try { result=Show(start); } catch(Exception ex) { error=ex; } }){IsBackground=true};
+            var thread=new Thread(()=>{ try { result=Show(start,english); } catch(Exception ex) { error=ex; } }){IsBackground=true};
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start(); thread.Join();
         }
@@ -136,17 +136,17 @@ internal static class FolderDialog
         if(error!=null) throw new InvalidOperationException("Folder window failed",error);
         return result;
     }
-    static string? Show(string? start)
+    static string? Show(string? start,bool english)
     {
         // The browser is in front. A topmost owner keeps the window from opening behind it.
-        var owner=CreateWindowEx(0x88,"Static","GUNS 配置中心",0x80000000,GetSystemMetrics(0)/5,GetSystemMetrics(1)/6,0,0,0,0,0,0);
+        var owner=CreateWindowEx(0x88,"Static",english?"GUNS Config Center":"GUNS 配置中心",0x80000000,GetSystemMetrics(0)/5,GetSystemMetrics(1)/6,0,0,0,0,0,0);
         var dialog=(IFileOpenDialog)new FileOpenDialogClass();
         try
         {
             dialog.GetOptions(out uint options);
             dialog.SetOptions(options|0x20|0x40|0x800); // folders, file system only, must exist
-            dialog.SetTitle("选择 Guns, Gore and Cannoli 2 所在的文件夹");
-            dialog.SetOkButtonLabel("使用这个文件夹");
+            dialog.SetTitle(english?"Select the Guns, Gore and Cannoli 2 folder":"选择 Guns, Gore and Cannoli 2 所在的文件夹");
+            dialog.SetOkButtonLabel(english?"Use this folder":"使用这个文件夹");
             if(start!=null&&Directory.Exists(start)&&SHCreateItemFromParsingName(start,0,typeof(IShellItem).GUID,out var item)==0)
                 dialog.SetFolder(item);
             SetForegroundWindow(owner);

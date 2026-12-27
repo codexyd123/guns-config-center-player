@@ -21,7 +21,9 @@ catch(Exception ex)
 {
     Environment.ExitCode=1;
     if(quiet) Console.Error.WriteLine(ex.Message);
-    else MessageBox(IntPtr.Zero,"无法启动。如果是从压缩包里直接打开的，请先完整解压，再从解压后的文件夹启动。\n\n"+ex.Message,"GUNS 配置中心",0x10);
+    else MessageBox(IntPtr.Zero,"无法启动。如果是从压缩包里直接打开的，请先完整解压，再从解压后的文件夹启动。\n\n"+
+        "Could not start GUNS Config Center. Extract the entire ZIP and run the application from the extracted folder.\n\n"+
+        ex.Message,"GUNS 配置中心 / GUNS Config Center",0x10);
 }
 [DllImport("user32.dll",EntryPoint="MessageBoxW",CharSet=CharSet.Unicode)]
 static extern int MessageBox(IntPtr hwnd,string text,string caption,uint type);

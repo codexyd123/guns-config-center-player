@@ -52,7 +52,10 @@ header{height:var(--head);position:sticky;top:0;border-bottom:1px solid #292c2d;
 #status{color:var(--gold);font-size:13px}
 #status.good{color:var(--soft)}
 #test{color:#adafae;font-size:12px;border:1px solid #3a3e3f;border-radius:6px;padding:2px 8px}
-#refresh{margin-left:auto}
+.languages{display:flex;align-items:center;margin-left:auto;flex:none;border:1px solid #3a3e3f;border-radius:9px;padding:3px;gap:2px}
+.languages button{height:28px;border-radius:6px;padding:0 11px;font-size:12.5px;font-weight:600;color:var(--soft)}
+.languages button:hover{background:#ffffff0c;color:#fff}
+.languages button[aria-pressed=true]{background:#3a3020;color:#ffc366}
 #content{padding:22px var(--inset) calc(var(--bottom) + 18px);max-width:calc(var(--max) + var(--inset)*2);margin:auto}
 #content main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
 #notice{padding:10px 14px;margin-bottom:14px;border-radius:8px;color:#ffcd78;background:#fcb94014;font-size:13px}
@@ -99,7 +102,7 @@ header{height:var(--head);position:sticky;top:0;border-bottom:1px solid #292c2d;
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:18px 24px 20px;min-width:0}
 .card h2{margin-bottom:15px}
-.card h2 span{display:flex;color:var(--gold)}
+.card h2 [data-icon]{display:flex;color:var(--gold)}
 .card h2 small{font-size:12.5px;font-weight:400;color:var(--muted)}
 .params{display:grid;gap:15px}
 .idle{opacity:.5} input:disabled{cursor:default}
@@ -119,6 +122,7 @@ input[type=range]::-moz-range-thumb{background:var(--gold);border:0;border-radiu
 .num input{appearance:textfield;min-width:0;width:100%;padding:0 1px 0 0;border:0;background:transparent;outline:0;text-align:right;color:#f3f3ef;font:600 15px "Segoe UI Variable Text","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 .num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{appearance:none;margin:0}
 .num small{color:#a4a9aa;font-size:12px;min-width:12px;text-align:center}
+.num small:empty{display:none}
 .num:has(:invalid){border-color:#ef8c69}
 #timeError{margin-top:9px;font-size:13px;color:#ffc17b}
 .history{padding-bottom:8px}
@@ -153,3 +157,49 @@ dialog::backdrop,#screen{background:#050706b8}
 @media(max-height:800px) and (min-width:901px){:root{--head:58px;--gap:12px;--bottom:62px}#content{padding-top:14px}.hero{min-height:192px;padding:14px 24px}.intro p{margin:2px 0 8px}.intro .toggle{padding:6px 0}h1{font-size:25px}.card{padding:12px 20px 14px}.card h2{margin-bottom:10px}.params{gap:8px}.look{padding:5px 6px}.lookArt,.lookArt img{height:36px}.note{margin-top:10px}.list{padding:8px 10px}}
 @media(max-width:1010px){:root{--rail:0px;--inset:18px}#rail{width:272px;transform:translateX(-100%);transition:transform .18s;visibility:hidden}body.open #rail{transform:none;visibility:visible}#screen{position:fixed;inset:0;z-index:5}.mobile{display:flex!important}}
 @media(max-width:760px){:root{--inset:14px;--gap:12px;--head:60px;--bottom:66px}.grid{grid-template-columns:1fr}.versions button{padding:0 14px}#status,#test,#dirty{display:none}.hero{flex-direction:column;align-items:stretch;padding:0 18px 16px}.plot{position:relative;width:100%;height:150px;flex:none}#round{left:0}#round img{max-width:120px}.intro{width:100%}.card{padding:15px 16px}footer>div{gap:12px}.quiet{font-size:0}.quiet svg{width:20px;height:20px}.primary,.secondary{padding:0 13px}.buttons{gap:8px}}
+/* Allow longer English labels without squeezing the sliders or the language switch. */
+:lang(en).param{grid-template-columns:108px minmax(54px,1fr) 80px;gap:12px}
+:lang(en).param.pick{grid-template-columns:108px minmax(0,1fr)}
+:lang(en).param label{white-space:normal;line-height:1.2}
+:lang(en) .look{white-space:normal;line-height:1.25;align-content:start}
+:lang(en) #lookCard h2{flex-wrap:wrap;gap:4px 12px}
+:lang(en) .entry{gap:9px}
+:lang(en) .entryText small{font-size:11px}
+@media(max-width:1120px){
+  header{gap:10px}
+  .versions button{padding:0 16px}
+  footer>div{gap:14px}
+  .buttons button{padding:0 14px}
+}
+@media(max-width:760px){
+  header{gap:8px}
+  .languages button{padding:0 8px}
+  .versions button{padding:0 10px}
+  .quiet{width:32px;gap:0}
+  .quiet span{display:none}
+}
+@media(max-width:480px){
+  header{gap:5px;padding:0 8px}
+  .versions button{height:31px;padding:0 7px;font-size:12.5px}
+  .versions i{display:none}
+  .languages button{padding:0 6px;font-size:12px}
+  .buttons button,.modalActions button{min-width:0;padding:0 11px;font-size:13px}
+  footer>div{gap:6px}
+  .param,:lang(en).param{grid-template-columns:78px minmax(40px,1fr) 72px;gap:9px}
+  .param.pick,:lang(en).param.pick{grid-template-columns:78px minmax(0,1fr)}
+  .param label{white-space:normal}
+  #looks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #round img{max-width:72px}
+  #artName{right:0}
+  dialog{padding:18px}
+}
+@media(max-width:375px){
+  header{gap:3px;padding:0 5px}
+  .versions,.languages{padding:2px;gap:1px}
+  .languages button,.versions button{padding:0 5px;font-size:12px}
+  .icon{width:28px}
+  .buttons svg{display:none}
+  .look{font-size:11.5px}
+  #round{gap:4px}
+  #round b,#artName{font-size:11px}
+}

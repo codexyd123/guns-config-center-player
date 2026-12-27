@@ -10,7 +10,7 @@
     <EnableDefaultItems>false</EnableDefaultItems>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs;FinderTest.cs;PlayerTest.cs;../源码/*.cs;../Engine/*.cs" Exclude="../源码/Program.cs"/>
+    <Compile Include="Program.cs;FinderTest.cs;LanguageTest.cs;PlayerTest.cs;../源码/*.cs;../Engine/*.cs" Exclude="../源码/Program.cs"/>
     <None Include="$(StockAssembly)" Condition="Exists('$(StockAssembly)')" Link="original.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Import Project="../Player.props" />

@@ -1,6 +1,10 @@
-GUNS 配置中心 · 玩家版 2.1.1
+GUNS 配置中心 · 玩家版 2.2.0
 
 仅供《枪，血，意大利黑手党 2》（Guns, Gore and Cannoli 2）Steam 版 Windows x64 离线单人战役使用。这是非官方工具。需要已安装的兼容版本。工具不含游戏，也不会下载游戏。外观改动会影响其他模式的画面，请在联机前先还原原版。
+
+界面语言 / Language
+右上角点「中文」或「English」可即时切换语言，未保存的修改会保留。首次打开时，中文浏览器显示简体中文，其他浏览器显示英文。手动选择后，偏好会保存在程序旁边的 ui-language.txt，不随便携包导出。
+Choose English or 中文 at the top right. Your edits stay on screen. See below for the English guide.
 
 第一次使用
 1. 退出游戏。把下载的 ZIP 完整解压到有写入权限的新文件夹，例如“文档”。不要放进游戏目录，不要直接在压缩包内运行。
@@ -18,3 +22,23 @@ GUNS 配置中心 · 玩家版 2.1.1
 每把枪可独立设置开局携带、无限备弹、免换弹、弹夹、伤害、射速、穿透、击退、击杀回血、爆头慢动作及适用外观。双枪与单手枪共用外观。部分外观有配套弹头和弹壳，部分以型号标识代替预览。
 “玩法”页可分别开启尸潮和连杀奖励。默认关闭。电脑卡顿可调低敌人数量或同屏上限。
 程序只处理游戏安装文件，不读写个人存档。配置、手动选定的路径和切换记录存放在程序旁边。导出的便携包只包含玩家版、当前配置、说明和许可，不会带走本机游戏路径、存档或原版备份。
+
+GUNS Config Center · Player Edition 2.2.0
+
+This unofficial tool requires a compatible Steam installation of Guns, Gore and Cannoli 2 on Windows x64. Use it only in the offline single-player campaign. It does not include or download the game. Skins can appear in other modes, so restore the original game before playing online.
+
+Getting started
+1. Close the game. Extract the entire ZIP into a new writable folder outside the game directory. Run GunsPlayer.exe from that folder.
+2. The app opens in your default browser and searches your Steam libraries. It uses Simplified Chinese if your browser language is Chinese and English otherwise. Choose 中文 or English at the top right to switch without losing unsaved changes. The app remembers your choice in ui-language.txt next to the executable.
+3. Check the game folder in the bottom left. If needed, refresh or choose Select game folder and locate the folder containing ggc2.exe. In Steam, right-click the game and choose Manage → Browse local files.
+4. Choose a weapon and review its settings. Save stores a preset locally. Apply settings writes changes to the game. Start a new game or begin at the first warehouse to receive your starting weapons.
+5. To restore the game, close it and select Original, then Restore original. You keep your preset and any weapons already unlocked in your save.
+
+Backup and recovery
+On first application, the tool saves a verified backup at ggc2_Data\Managed\ggc2-player-stock.bak inside the game directory. Keep that file. Skin changes are reversible. Restore the original game before updating it or removing the tool. If you used another tool, restore with that tool first.
+If the backup is missing or invalid, or the version is unsupported, stop applying changes. Back up your presets and other mods before using Properties → Installed Files → Verify integrity of game files in Steam. Verification may remove other mods. Once the game is restored, move any damaged .bak file out of Managed and retry. If the updated game is unsupported, wait for a compatible release.
+
+Settings and privacy
+Each weapon has its own loadout, reserve ammo, reload, magazine, damage, fire rate, penetration, knockback, health on kill, headshot slow motion and skin options where applicable. The pistol and dual pistols share skins. Some skins include matching ammo and casings. Some previews show model names.
+Gameplay lets you enable hordes and kill streaks separately. Both are off by default. Lower the enemy count or cap if the game stutters.
+The app leaves personal save files untouched. Presets, the language choice, manual game path and history stay next to the app. Export ZIP includes the player app, your current preset, this guide and licenses. It leaves out your language choice, game folder path, game files, saves and backups.
