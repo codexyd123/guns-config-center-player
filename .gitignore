@@ -1,0 +1,26 @@
+# Keep generated binaries, local game files, settings, backups and records out of Git.
+*
+!*/
+!/.gitignore
+!/Engine/*.cs
+!/源码/*.cs
+!/验证/*.cs
+!/.gitattributes
+!/README.md
+!/LICENSE.txt
+!/THIRD-PARTY-NOTICES.txt
+!/build-player.ps1
+!/Player.props
+!/Engine/玩法/Modes.dll
+!/Engine/玩法/Modes.cs
+!/Engine/玩法/build-modes.ps1
+!/源码/Panel.csproj
+!/源码/使用说明.txt
+!/验证/Tests.csproj
+!/Web/index.html
+!/Web/style.css
+!/Web/app.js
+**/bin/
+**/obj/
+/dist/
+**/.vs/

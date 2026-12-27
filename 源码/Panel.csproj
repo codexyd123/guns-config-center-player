@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>GunsPlayer</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <DebugType>none</DebugType>
+    <PublishSingleFile>true</PublishSingleFile>
+<Product>GUNS 配置中心 · 玩家版</Product>
+    <Version>2.1.0</Version>
+    <SelfContained>true</SelfContained>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Engine/*.cs"/>
+  </ItemGroup>
+  <Import Project="../Player.props" />
+</Project>

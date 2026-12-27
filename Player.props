@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.5" />
+    <EmbeddedResource Include="../Web/index.html;../Web/app.js;../Web/style.css" LogicalName="UI.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../源码/使用说明.txt;../Engine/玩法/Modes.dll;../THIRD-PARTY-NOTICES.txt;../LICENSE.txt" LogicalName="Data.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
