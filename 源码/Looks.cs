@@ -7,7 +7,7 @@ using System.Text;
 // original for each look. Regions never overlap, so any mix can be installed.
 internal static class Looks
 {
-    const string Pack="FC4B97E7855432888A6C5812D9AA5FCDBC8C5E30BDA1F0A1015DAF92D69E5587";
+    const string Pack="47F45E1C85B6554132FFC17646252B41A62FEDB7A11689E307037D4FDC834785";
     public const string IndexHash="68FACF1C31D474F950BEF9020797DDC873AC2D3A602F2D7BACA2AD694445A440";
     const long Length=391957524;
     sealed record Option(string Hash,byte[]? Mask);
@@ -17,7 +17,7 @@ internal static class Looks
     static readonly Dictionary<string,string[]> own=new()
     {
         ["pistol"]=["deagle","combat","pitviper","sandviper","g34","copperhead"], ["mauser"]=["tec9"], ["spas"]=["spas12"], ["schmeisser"]=["mp5"], ["tommyGun"]=["vector"],
-        ["ak47"]=["m7","akm","ak12g","ak12","hk416"], ["mg42"]=["m249","m134","armor","don","aurora","gold"],
+        ["ak47"]=["m7","akm","ak12g","ak12","hk416","ebr","ebrb"], ["mg42"]=["m249","m134","armor","don","aurora","gold"],
         ["flamethrower"]=["m2"], ["rocketLauncher"]=["rpg7"], ["grenadeLauncher"]=["m32"]
     };
     public static readonly string[] All=["stock","desert",..own.Values.SelectMany(l=>l)];

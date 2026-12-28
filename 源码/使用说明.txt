@@ -1,4 +1,4 @@
-GUNS 配置中心 · 玩家版 2.2.0
+GUNS 配置中心 · 玩家版 2.3.0
 
 仅供《枪，血，意大利黑手党 2》（Guns, Gore and Cannoli 2）Steam 版 Windows x64 离线单人战役使用。这是非官方工具。需要已安装的兼容版本。工具不含游戏，也不会下载游戏。外观改动会影响其他模式的画面，请在联机前先还原原版。
 
@@ -23,7 +23,7 @@ Choose English or 中文 at the top right. Your edits stay on screen. See below 
 “玩法”页可分别开启尸潮和连杀奖励。默认关闭。电脑卡顿可调低敌人数量或同屏上限。
 程序只处理游戏安装文件，不读写个人存档。配置、手动选定的路径和切换记录存放在程序旁边。导出的便携包只包含玩家版、当前配置、说明和许可，不会带走本机游戏路径、存档或原版备份。
 
-GUNS Config Center · Player Edition 2.2.0
+GUNS Config Center · Player Edition 2.3.0
 
 This unofficial tool requires a compatible Steam installation of Guns, Gore and Cannoli 2 on Windows x64. Use it only in the offline single-player campaign. It does not include or download the game. Skins can appear in other modes, so restore the original game before playing online.
 

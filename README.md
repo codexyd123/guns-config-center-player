@@ -5,7 +5,7 @@
 
 为《枪，血，意大利黑手党 2》（Guns, Gore and Cannoli 2）的**离线单人战役**选择开局装备，单独调整 11 种枪械的属性和外观，或开启尸潮与连杀奖励。配置页面在本机浏览器中运行，工具会自动查找 Steam 游戏目录。
 
-**[下载玩家版 v2.2.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.2.0/GunsPlayer-v2.2.0-win-x64.zip)** · [发行记录与校验文件](https://github.com/codexyd123/guns-config-center-player/releases) · [随包中英文说明](源码/使用说明.txt)
+**[下载玩家版 v2.3.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.3.0/GunsPlayer-v2.3.0-win-x64.zip)** · [发行记录与校验文件](https://github.com/codexyd123/guns-config-center-player/releases) · [随包中英文说明](源码/使用说明.txt)
 
 ![配置中心中文界面，左侧列出 11 种枪械，右侧可预览机枪皮肤、调整伤害和射速](docs/screenshots/weapons-zh-CN.png)
 
@@ -21,7 +21,7 @@
 
 | 版本 | 适用场景 |
 | --- | --- |
-| [玩家版 2.2.0](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.2.0) | 中英文界面，包含枪械设置、玩法、自制皮肤、配套弹药和预览图。推荐首次使用的玩家选择。 |
+| [玩家版 2.3.0](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.3.0) | 中英文界面，包含枪械设置、玩法、自制皮肤、配套弹药和预览图。推荐首次使用的玩家选择。 |
 | [基础版 2.1.0](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.0/GunsPlayer-v2.1.0-win-x64.zip) | 中文界面，提供枪械设置和玩法，不含自制美术资源。 |
 
 下载名称以 `win-x64.zip` 结尾的玩家包，里面已包含运行环境，无需安装 .NET、Git 或 Python。GitHub 自动生成的 **Source code** 压缩包供开发者构建使用。两个版本任选其一。如果都要试，请分别解压，避免混用配置文件。
@@ -29,14 +29,14 @@
 发行包未做代码签名。可在下载目录中运行以下 PowerShell 命令，将输出的哈希值与同一发行页上 `.zip.sha256` 文件中的值对照。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.2.0-win-x64.zip
+Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.3.0-win-x64.zip
 ```
 
 <a name="quick-start"></a>
 
 ## 第一次使用
 
-**首次应用前请检查预设。** 玩家版 2.2.0 的默认预设让你开局携带全部 11 种枪械，手持 MG42。所有枪械均开启无限备弹，伤害设为 2 倍。MG42 默认使用 M249 外观。
+**首次应用前请检查预设。** 玩家版 2.3.0 的默认预设让你开局携带全部 11 种枪械，手持 MG42。所有枪械均开启无限备弹，伤害设为 2 倍。MG42 默认使用 M249 外观。
 
 1. **退出游戏。** 把完整 ZIP 解压到游戏目录之外、可以写入的新文件夹。
 2. **双击 `GunsPlayer.exe`。** 默认浏览器会打开配置页。检查左下角的游戏路径，找不到时点 **刷新状态**，或点 **选择游戏文件夹**，选中包含 `ggc2.exe` 的文件夹。

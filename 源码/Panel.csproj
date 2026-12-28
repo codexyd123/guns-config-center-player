@@ -12,7 +12,7 @@
     <PublishSingleFile>true</PublishSingleFile>
     <ApplicationIcon>../Web/app.ico</ApplicationIcon>
     <Product>GUNS 配置中心 · 玩家版</Product>
-    <Version>2.2.0</Version>
+    <Version>2.3.0</Version>
     <SelfContained>true</SelfContained>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

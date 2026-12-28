@@ -56,6 +56,7 @@ const messages = {
   flamethrower:['喷火器','Flamethrower'], rocketLauncher:['火箭筒','Rocket launcher'], grenadeLauncher:['榴弹发射器','Grenade launcher'],
   look_stock:['原版外观','Original skin'], look_desert:['荒漠特勤','Desert Ops'],
   look_ak12g:['AK-12 军绿','AK-12 Olive'], look_ak12:['AK-12 全黑','AK-12 Black'],
+  look_ebr:['M14 EBR 银黑','M14 EBR Silver'], look_ebrb:['M14 EBR 全黑','M14 EBR Black'],
   look_m134:['M134 加特林','M134 Minigun'], look_deagle:['沙漠之鹰','Desert Eagle'],
   look_m2:['M2 火焰喷射器','M2 Flamethrower'], look_m32:['M32 转轮榴弹','M32 Launcher'],
   look_armor:['黑金重装','Black & Gold'], look_don:['复古教父','The Don'],

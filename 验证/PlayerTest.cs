@@ -78,6 +78,17 @@ internal static class PlayerTest
         Check(mark!=null && Config.Read(mark).Compact()==next.Compact() && panel.State().Synced,"custom weapon and both modes");
         VerifyExport(panel,next,home);
 
+        // Alone, each M14 EBR equals the texture file it was packed from. Both fire the same new round.
+        Config Rifle(string look) => (first with { Guns=first.Guns.ToDictionary(g=>g.Key,g=>g.Value with { Look=g.Key=="ak47"?look:"stock" }) }).Validate();
+        foreach(var (look,hash) in new[]{("ebr","9A5FA39C78E8894D5FA433D4ECD811D3C1B9B764D9316E52C618328EE7358ABB"),("ebrb","54B424A4BE0C67B700FFD344B83C87B9DAFCED8887A997FF1EF6FC0D394AD60E")})
+        {
+            Check(panel.Apply(new("new",Rifle(look))) && Hash(art)==hash && panel.State() is {Installed:"new",Synced:true,Warning:null},"M14 EBR: "+look);
+            Check(Bullets.Of(look) is { Id:"ebr" },"M14 EBR round: "+look);
+        }
+        foreach(var name in new[]{"ak47-ebr.webp","ak47-ebrb.webp","round-ebr.webp"})
+            Check(typeof(Library).Assembly.GetManifestResourceNames().Contains("UI."+name),"preview included: "+name);
+        Check(panel.Apply(new("new",next)) && panel.State().Synced,"back to the earlier looks");
+
         var installed=File.ReadAllBytes(dll);
         File.Copy(Path.Combine(managed,"UnityEngine.dll"),dll,true);
         Refused("unknown game / install",new("new",first));

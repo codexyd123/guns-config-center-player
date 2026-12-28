@@ -4,7 +4,7 @@
 
 Choose your starting loadout, customize each of the 11 weapons, and take on larger zombie hordes in the **offline single-player campaign** of *Guns, Gore and Cannoli 2*. The tool finds your Steam installation automatically and opens a local control panel in your browser.
 
-**[Download v2.2.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.2.0/GunsPlayer-v2.2.0-win-x64.zip)** · [Releases and checksums](https://github.com/codexyd123/guns-config-center-player/releases) · [Bilingual guide](源码/使用说明.txt)
+**[Download v2.3.0 · Windows x64](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.3.0/GunsPlayer-v2.3.0-win-x64.zip)** · [Releases and checksums](https://github.com/codexyd123/guns-config-center-player/releases) · [Bilingual guide](源码/使用说明.txt)
 
 ![English Config Center with all 11 weapons in the sidebar, machine gun skin previews, and sliders for damage and fire rate](docs/screenshots/weapons-en.png)
 
@@ -20,7 +20,7 @@ This unofficial tool requires **Windows 10 or 11 (x64)** and a compatible Steam 
 
 | Edition | What you get |
 | --- | --- |
-| [Player Edition 2.2.0](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.2.0) | English and Chinese UI, weapon settings, gameplay modes, custom skins, matching ammo effects, and previews. Recommended for most players. |
+| [Player Edition 2.3.0](https://github.com/codexyd123/guns-config-center-player/releases/tag/v2.3.0) | English and Chinese UI, weapon settings, gameplay modes, custom skins, matching ammo effects, and previews. Recommended for most players. |
 | [Basic Edition 2.1.0](https://github.com/codexyd123/guns-config-center-player/releases/download/v2.1.0/GunsPlayer-v2.1.0-win-x64.zip) | Chinese interface only. Weapon settings and gameplay modes without custom artwork. |
 
 Download the file ending in `win-x64.zip`. It includes the runtime, so you can run it without installing .NET, Git, or Python. GitHub's **Source code** archives are for developers. If you try both editions, extract them into separate folders and keep their configuration files separate.
@@ -28,12 +28,12 @@ Download the file ending in `win-x64.zip`. It includes the runtime, so you can r
 The release packages are unsigned. To verify the download, run the following PowerShell command in the folder containing the ZIP. Compare the hash with the value in the matching `.zip.sha256` file on the same release page.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.2.0-win-x64.zip
+Get-FileHash -Algorithm SHA256 .\GunsPlayer-v2.3.0-win-x64.zip
 ```
 
 ## Quick start
 
-**Review the preset before applying it.** The default preset in v2.2.0 starts you with all 11 weapons and the MG42 in hand. Every weapon has unlimited reserve ammo and deals double damage. The MG42 uses the M249 skin by default.
+**Review the preset before applying it.** The default preset in v2.3.0 starts you with all 11 weapons and the MG42 in hand. Every weapon has unlimited reserve ammo and deals double damage. The MG42 uses the M249 skin by default.
 
 1. **Close the game.** Extract the entire ZIP to a new folder you can write to, outside the game directory.
 2. **Double-click `GunsPlayer.exe`.** Check the game path in the lower left of the browser window. If the tool cannot find the game, click **Refresh status** or **Select game folder** and choose the folder containing `ggc2.exe`.
